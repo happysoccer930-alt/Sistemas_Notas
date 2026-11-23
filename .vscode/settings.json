@@ -1,0 +1,20 @@
+{
+  "iaLocal.baseUrl": "http://127.0.0.1:8790/v1",
+  "iaLocal.model": "ghost",
+  "iaLocal.ghost.enabled": true,
+  "iaLocal.ghost.timeoutMs": 6000,
+  "iaLocal.ghost.maxTokens": 16,
+  "iaLocal.ghost.languages": [
+    "csharp",
+    "java",
+    "typescript",
+    "javascript",
+    "python",
+    "sql"
+  ],
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.vs": true
+  }
+}

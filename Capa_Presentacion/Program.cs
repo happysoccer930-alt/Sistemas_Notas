@@ -16,7 +16,20 @@ namespace Capa_Presentacion
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+
+            using (var splash = new Pantalla_Carga())
+            {
+                splash.Show();
+                Application.DoEvents();
+
+                // Tareas pesadas aquí (BD, config, caché, etc.)
+                // System.Threading.Thread.Sleep(3000);
+
+                while (splash.Visible)
+                    Application.DoEvents();
+            }
+
+            Application.Run(new Login());
         }
     }
 }
