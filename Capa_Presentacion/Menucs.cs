@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
@@ -12,6 +13,7 @@ namespace Capa_Presentacion
         private static readonly Color TextoBarra = Color.FromArgb(219, 231, 255);
         private static readonly Color IconoBarra = Color.FromArgb(143, 180, 232);
         private static readonly Color Acento = Color.FromArgb(56, 189, 248);
+        private Dictionary<string, ContextMenuStrip> _menus;
 
         public Menucs()
         {
@@ -20,30 +22,42 @@ namespace Capa_Presentacion
             BackColor = Color.FromArgb(11, 18, 32);
             ForeColor = TextoBarra;
 
+            //Contenedor : TAG del boton = menu desplegable
+            _menus = new Dictionary<string, ContextMenuStrip>
+            {
+                { "archivo", MenuArchivo },
+                { "opciones", MenuOpciones },
+                { "mantenimiento", MenuMantenimiento },
+                { "informe", MenuInforme},
+                { "notas", MenuNotas }
+            };
             // 1) Estilo común para los 4 botones
-            EstiloBoton(iconButton1, IconChar.FolderOpen);   // Archivo
-            EstiloBoton(iconButton2, IconChar.Gear);         // Opciones
-            EstiloBoton(iconButton3, IconChar.Wrench);       // Mantenimiento
-            EstiloBoton(iconButton4, IconChar.ChartBar);     // Reporte
-
+            EstiloBoton(btnarchivo, IconChar.FolderOpen);   // Archivo
+            EstiloBoton(btnopciones, IconChar.Gear);         // Opciones
+            EstiloBoton(btnmantenimiento, IconChar.Wrench);       // Mantenimiento
+            EstiloBoton(btninformes, IconChar.ChartBar);     // Reporte
+            EstiloBoton(btnnotas, IconChar.ClipboardList);     // Notas
+            
             // 2) Propiedades EXTRA por botón (sobrescriben el estilo común)
-            iconButton1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            iconButton1.ForeColor = Acento;
+            btnarchivo.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnarchivo.ForeColor = Acento;
 
-            iconButton3.Padding = new Padding(0, 0, 6, 0);
-            iconButton4.IconSize = 15;
-            iconButton2.FlatAppearance.MouseOverBackColor = Color.FromArgb(45, 64, 102);
+            btnmantenimiento.Padding = new Padding(0, 0, 6, 0);
+            btninformes.IconSize = 15;
+            btnopciones.FlatAppearance.MouseOverBackColor = Color.FromArgb(45, 64, 102);
 
             // 3) Cada botón guarda su "id" en Tag (sirve para el switch del clic)
-            iconButton1.Tag = "archivo";
-            iconButton2.Tag = "opciones";
-            iconButton3.Tag = "mantenimiento";
-            iconButton4.Tag = "reporte";
+            btnarchivo.Tag = "archivo";
+            btnopciones.Tag = "opciones";
+            btnmantenimiento.Tag = "mantenimiento";
+            btninformes.Tag = "informe";
+            btnnotas.Tag = "notas";
 
-            iconButton1.Click += BotonMenu_Click;
-            iconButton2.Click += BotonMenu_Click;
-            iconButton3.Click += BotonMenu_Click;
-            iconButton4.Click += BotonMenu_Click;
+            btnarchivo.Click += BotonMenu_Click;
+            btnopciones.Click += BotonMenu_Click;
+            btnmantenimiento.Click += BotonMenu_Click;
+            btninformes.Click += BotonMenu_Click;
+            btnnotas.Click += BotonMenu_Click;
 
             // 4) Título
             label1.BackColor = Color.Transparent;
@@ -54,12 +68,21 @@ namespace Capa_Presentacion
             iconPictureBox1.BackColor = FondoBarra;
             iconPictureBox1.Cursor = Cursors.Hand;
 
-            // 6) Menú desplegable oscuro
-            contextMenuStrip1.Renderer = new MenuOscuro();
-            contextMenuStrip1.ShowImageMargin = false;
-            contextMenuStrip1.Font = new Font("Segoe UI", 9.75F);
-            sALIRToolStripMenuItem.Padding = new Padding(12, 6, 12, 6);
+            // 6) Menús desplegables oscuros
+            foreach (var m in _menus.Values)
+                EstilizarMenu(m);
+
             sALIRToolStripMenuItem.Click += (s, e) => Close();
+        }
+        private void EstilizarMenu(ContextMenuStrip menu)
+        {
+            menu.Renderer = new MenuOscuro();
+            menu.ShowImageMargin = false;
+            menu.Font = new Font("Segoe UI", 9.75F);
+            foreach (ToolStripItem item in menu.Items)
+            {
+                item.Padding = new Padding(12, 6, 12, 6);
+            }
         }
 
         private void EstiloBoton(IconButton boton, IconChar icono)
@@ -83,24 +106,10 @@ namespace Capa_Presentacion
         {
             var boton = (IconButton)sender;
 
-            switch (boton.Tag as string)
-            {
-                case "archivo":
-                    contextMenuStrip1.Show(boton, new Point(0, boton.Height));
-                    break;
-
-                case "opciones":
-                    // aquí abrirás el formulario de configuración
-                    break;
-
-                case "mantenimiento":
-                    // aquí abrirás Docente / Estudiante / Curso
-                    break;
-
-                case "reporte":
-                    // aquí abrirás los reportes
-                    break;
-            }
+            string clave = boton.Tag as String;
+            
+            if(clave !=null && _menus.TryGetValue(clave, out  var menu))
+                menu.Show(boton, new Point(0, boton.Height));
         }
 
         private void Menucs_Load(object sender, EventArgs e)

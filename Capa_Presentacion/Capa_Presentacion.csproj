@@ -65,8 +65,32 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Mant_Alumno.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mant_Alumno.Designer.cs">
+      <DependentUpon>Mant_Alumno.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mant_Curso.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mant_Curso.Designer.cs">
+      <DependentUpon>Mant_Curso.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mant_Docente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mant_Docente.Designer.cs">
+      <DependentUpon>Mant_Docente.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Mant_ProgramaEstudio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mant_ProgramaEstudio.Designer.cs">
+      <DependentUpon>Mant_ProgramaEstudio.cs</DependentUpon>
+    </Compile>
     <Compile Include="MenuOscuro.cs" />
-  <Compile Include="Menucs.cs">
+    <Compile Include="Menucs.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Menucs.Designer.cs">
@@ -88,6 +112,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mant_Curso.resx">
+      <DependentUpon>Mant_Curso.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mant_Docente.resx">
+      <DependentUpon>Mant_Docente.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Menucs.resx">
       <DependentUpon>Menucs.cs</DependentUpon>
