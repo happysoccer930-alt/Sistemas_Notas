@@ -143,7 +143,7 @@ namespace Capa_Presentacion
             this.uiTextBox2.PasswordChar = '*';
             this.uiTextBox2.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(64)))), ((int)(((byte)(102)))));
             this.uiTextBox2.ShowText = false;
-            this.uiTextBox2.Size = new System.Drawing.Size(360, 29);
+            this.uiTextBox2.Size = new System.Drawing.Size(306, 29);
             this.uiTextBox2.TabIndex = 4;
             this.uiTextBox2.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox2.Watermark = "Contraseña";
@@ -163,7 +163,7 @@ namespace Capa_Presentacion
             this.uiTextBox1.Padding = new System.Windows.Forms.Padding(5);
             this.uiTextBox1.RectColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(64)))), ((int)(((byte)(102)))));
             this.uiTextBox1.ShowText = false;
-            this.uiTextBox1.Size = new System.Drawing.Size(360, 29);
+            this.uiTextBox1.Size = new System.Drawing.Size(306, 29);
             this.uiTextBox1.TabIndex = 5;
             this.uiTextBox1.TextAlignment = System.Drawing.ContentAlignment.MiddleLeft;
             this.uiTextBox1.Watermark = "Usuario";

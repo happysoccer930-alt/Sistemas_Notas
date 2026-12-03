@@ -65,7 +65,8 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Menucs.cs">
+    <Compile Include="MenuOscuro.cs" />
+  <Compile Include="Menucs.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Menucs.Designer.cs">

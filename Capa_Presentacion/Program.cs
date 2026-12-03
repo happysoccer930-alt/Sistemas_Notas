@@ -17,7 +17,7 @@ namespace Capa_Presentacion
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            using (var splash = new Pantalla_Carga())
+            using (var splash = new Menucs())
             {
                 splash.Show();
                 Application.DoEvents();
@@ -29,7 +29,7 @@ namespace Capa_Presentacion
                     Application.DoEvents();
             }
 
-            Application.Run(new Login());
+            Application.Run(new Menucs());
         }
     }
 }
